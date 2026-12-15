@@ -20,7 +20,7 @@ const ORGANIZATION = {
   logo: SITE.url + MEDIA.logoDark,
   email: CONTACTS.email,
   telephone: CONTACTS.offices[0].phoneHref.replace('tel:', ''),
-  address: { '@type': 'PostalAddress', streetAddress: 'Via Eduardo De Filippo, 4', postalCode: '70010', addressLocality: 'Valenzano', addressRegion: 'BA', addressCountry: 'IT' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Via Rocco Scotellaro, 3', postalCode: '70010', addressLocality: 'Valenzano', addressRegion: 'BA', addressCountry: 'IT' },
   parentOrganization: { '@type': 'Organization', name: COMPANY.name, vatID: 'IT' + COMPANY.vat, url: 'https://www.sodanoconsulting.it/' },
   ...(COMPANY.social.length ? { sameAs: COMPANY.social } : {})
 };

@@ -6,15 +6,13 @@ import { CONTACTS } from '../config/media.js';
 import Reveal from '../components/Reveal.jsx';
 import Split from '../components/Split.jsx';
 import LeadForm from '../components/LeadForm.jsx';
-import Crumbs from '../components/Crumbs.jsx';
 import { FormSection } from './ServicePage.jsx';
 
 /* Apertura comune alle pagine interne: percorso, titolo grande, introduzione */
-function PageHead({ crumbs, eyebrow, title, lead, children, className = '' }) {
+function PageHead({ eyebrow, title, lead, children, className = '' }) {
   return (
     <section className={'page-head ' + className}>
       <div className="wrap">
-        <Crumbs items={crumbs} />
         <Reveal className="page-head-grid">
           <div>
             {eyebrow && <p className="label">{eyebrow}</p>}
@@ -35,7 +33,7 @@ export function ServicesHub() {
   const { t, lang } = useLang();
   return (
     <main className="page">
-      <PageHead crumbs={[[t.home, pathFor('home', lang)], [t.navServices]]} title={t.hubTitle} lead={t.hubLead} />
+      <PageHead title={t.hubTitle} lead={t.hubLead} />
       <section className="section hub">
         <div className="wrap hub-list">
           {liveAreas(lang).map((a) => {
@@ -74,7 +72,6 @@ export function AreaPage({ id }) {
       <section className="area-hero">
         <img className="svc-img" src={a.image} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
         <div className="wrap area-hero-inner">
-          <Crumbs items={[[t.home, pathFor('home', lang)], [t.navServices, pathFor('services', lang)], [c.title]]} />
           <Reveal className="hero-copy">
             <p className="label">{c.short}</p>
             <h1 aria-label={c.title}><Split text={c.title} /></h1>
@@ -133,7 +130,7 @@ export function AboutPage() {
   const main = CONTACTS.offices[0];
   return (
     <main className="page">
-      <PageHead crumbs={[[t.home, pathFor('home', lang)], [t.navAbout]]} eyebrow={t.navAbout} title={t.abTitle} lead={t.abLead} />
+      <PageHead eyebrow={t.navAbout} title={t.abTitle} lead={t.abLead} />
       <section className="section">
         <div className="wrap grid-2">
           <Reveal>
@@ -186,7 +183,7 @@ export function ContactPage() {
   const { t, lang } = useLang();
   return (
     <main className="page">
-      <PageHead crumbs={[[t.home, pathFor('home', lang)], [t.navContact]]} title={t.ctTitle} lead={t.ctLead}>
+      <PageHead title={t.ctTitle} lead={t.ctLead}>
         <a className="contact-mail" href={'mailto:' + CONTACTS.email}>{CONTACTS.email}</a>
       </PageHead>
       <section className="section contact">
@@ -219,7 +216,7 @@ export function QuotePage() {
   const { t, lang } = useLang();
   return (
     <main className="page">
-      <PageHead crumbs={[[t.home, pathFor('home', lang)], [t.navQuote]]} eyebrow={t.qEyebrow} title={t.qTitle} lead={t.qLead} />
+      <PageHead eyebrow={t.qEyebrow} title={t.qTitle} lead={t.qLead} />
       <section className="section contact quote">
         <div className="wrap quote-wrap">
           <LeadForm full page={t.navQuote} />
@@ -235,7 +232,7 @@ export function BariPage() {
   const main = CONTACTS.offices[0];
   return (
     <main className="page">
-      <PageHead crumbs={[[t.home, pathFor('home', lang)], [t.bTitle]]} title={t.bTitle} lead={t.bLead} className="bari-head" />
+      <PageHead title={t.bTitle} lead={t.bLead} className="bari-head" />
       <section className="section">
         <div className="wrap grid-2">
           <Reveal>

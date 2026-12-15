@@ -5,7 +5,6 @@ import { SERVICES } from '../content/areas.js';
 import Reveal from '../components/Reveal.jsx';
 import Split from '../components/Split.jsx';
 import LeadForm from '../components/LeadForm.jsx';
-import Crumbs from '../components/Crumbs.jsx';
 
 /* Apertura diversa per ogni servizio, come nelle pagine di Sodano Consulting */
 const HERO = {
@@ -32,14 +31,6 @@ export default function ServicePage({ id }) {
   const related = s.related.map((r) => SERVICES.find((x) => x.id === r)).filter((r) => r && r.content[lang]);
 
   const back = <Link className="back page-back" to={pathFor('area', lang, area.id)}>← {ac.title}</Link>;
-  const crumbs = (
-    <Crumbs items={[
-      [t.home, pathFor('home', lang)],
-      [t.navServices, pathFor('services', lang)],
-      [ac.title, pathFor('area', lang, area.id)],
-      [c.title]
-    ]} />
-  );
   const title = <h1 aria-label={c.title}><Split text={c.title} /></h1>;
   const lead = <p className="lead">{c.intro}</p>;
   const cta = <a className="btn btn-primary" href="#contact">{t.sCta}</a>;
@@ -50,7 +41,7 @@ export default function ServicePage({ id }) {
       {hero === 'banner' ? (
         <section className="svc-hero">
           <div className="wrap">
-            {back}{crumbs}
+            {back}
             <Reveal className="banner-text">
               <div>{title}</div>
               <div>{lead}{cta}</div>
@@ -62,7 +53,7 @@ export default function ServicePage({ id }) {
         <section className="svc-hero">
           {img}
           <div className="wrap svc-hero-inner">
-            {back}{crumbs}
+            {back}
             <Reveal className="hero-copy">{title}{lead}{cta}</Reveal>
           </div>
         </section>

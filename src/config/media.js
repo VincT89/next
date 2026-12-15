@@ -19,7 +19,7 @@ export const CONTACTS = {
   email: 'info@sodanoconsulting.it',
   pec: 'sodanoconsulting@pec.it',
   offices: [
-    { key: 'officeMain', city: 'Valenzano (BA)', address: 'Via Eduardo De Filippo, 4 · 70010 Valenzano (BA)', phone: '+39 334 104 3006', phoneHref: 'tel:+393341043006', map: 'https://www.google.com/maps/search/?api=1&query=Via+Eduardo+De+Filippo+4+70010+Valenzano+BA' }
+    { key: 'officeMain', city: 'Valenzano (BA)', address: 'Via Rocco Scotellaro, 3 · 70010 Valenzano (BA)', phone: '+39 334 104 3006', phoneHref: 'tel:+393341043006', map: 'https://www.google.com/maps/search/?api=1&query=Via+Rocco+Scotellaro+3+70010+Valenzano+BA' }
   ]
 };
 
