@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--head-->
+    <title>Next Visual | Agenzia di comunicazione e marketing</title>
+    <meta name="description" content="Next Visual: marketing, contenuti e identità. Strategia, social media, advertising, content creation, branding, car wrapping e insegne." />
+    <!--/head-->
+    <link rel="icon" href="/assets/brand/mark.png" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000E1A" />
+    <script>
+      /* chi ha già scelto sui cookie non vede il banner nemmeno per un istante */
+      /* in home l'intestazione compare a fine video: nascosta fin dal primo disegno */
+      if (/^\/(en\/|de\/|nl\/)?$/.test(location.pathname)) document.documentElement.classList.add('hero-playing');
+      try { var c = JSON.parse(localStorage.getItem('nv-consent') || 'null'); if (c && c.v === 1 && Date.now() - c.date < 15552000000) document.documentElement.classList.add('has-consent'); } catch (e) {}
+    </script>
+    <noscript><style>.reveal,.reveal *{opacity:1!important;transform:none!important}.preloader{display:none!important}</style></noscript>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
